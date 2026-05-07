@@ -2,9 +2,16 @@ from langchain_neo4j import Neo4jGraph, GraphCypherQAChain
 from langchain_groq import ChatGroq
 from langchain_core.prompts import PromptTemplate
 from dotenv import load_dotenv
+import streamlit as st
 import os
 
 load_dotenv()
+
+def get_env(key):
+    try:
+        return st.secrets[key]
+    except:
+        return os.getenv(key)
 
 CYPHER_GENERATION_TEMPLATE = """You are an expert Neo4j Cypher query writer for ComixCanal, a comic book company.
 
@@ -28,10 +35,10 @@ CYPHER_GENERATION_PROMPT = PromptTemplate(
 
 def load_graph():
     graph = Neo4jGraph(
-        url=os.getenv("NEO4J_URI"),
-        username=os.getenv("NEO4J_USERNAME"),
-        password=os.getenv("NEO4J_PASSWORD"),
-        database=os.getenv("NEO4J_DATABASE"),
+        url=get_env("NEO4J_URI"),
+        username=get_env("NEO4J_USERNAME"),
+        password=get_env("NEO4J_PASSWORD"),
+        database=get_env("NEO4J_DATABASE"),
     )
     graph.refresh_schema()
     return graph
@@ -39,7 +46,7 @@ def load_graph():
 def load_chain(graph):
     llm = ChatGroq(
         model="llama-3.3-70b-versatile",
-        api_key=os.getenv("GROQ_API_KEY"),
+        api_key=get_env("GROQ_API_KEY"),
         temperature=0,
     )
 

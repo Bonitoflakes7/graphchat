@@ -4,7 +4,8 @@ from chain import load_graph, load_chain
 st.set_page_config(
     page_title="GraphChat — ComixCanal",
     page_icon="💥",
-    layout="centered"
+    layout="centered",
+    initial_sidebar_state="expanded"
 )
 
 st.markdown("""
@@ -29,7 +30,8 @@ st.markdown("""
 }
 
 /* ── Hide default streamlit chrome ── */
-#MainMenu, footer, header { visibility: hidden; }
+#MainMenu, footer { visibility: hidden; }
+
 
 /* ── HEADER ── */
 .comic-header {

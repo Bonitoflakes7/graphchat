@@ -86,7 +86,7 @@ def seed(tx):
     """)
 
 # change this line at the bottom
-with driver.session(database="9e410728") as session:
+with driver.session(database=os.getenv("NEO4J_DATABASE")) as session:
     session.execute_write(seed)
     print("ComixCanal graph seeded successfully!")
 
